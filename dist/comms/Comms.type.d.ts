@@ -3,12 +3,16 @@ export declare enum CommsSMSVariant {
     OTP = "otp",
     VERIFICATION = "verification"
 }
+/** A DLT-approved text from comms' `sms_templates` table and the values for its `{#var#}` slots, in order. */
+export type CommsSMSTemplate = {
+    key: string;
+    vars: string[];
+};
 export type CommsSMSRequest = {
     to: string;
-    message: {
-        [key in CommsSMSVariant]: string;
-    };
+    message?: Partial<Record<CommsSMSVariant, string>>;
     variant?: CommsSMSVariant;
+    template?: CommsSMSTemplate;
 };
 export type CommsEmailRequest = {
     to: string;
@@ -19,9 +23,7 @@ export type CommsEmailRequest = {
 export type CommsSMSResponse = {
     success: boolean;
     messageId: string;
-    message: {
-        [key in CommsSMSVariant]: string;
-    };
+    message?: Partial<Record<CommsSMSVariant, string>>;
 };
 export type CommsEmailResponse = {
     success: boolean;
